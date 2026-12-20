@@ -1,0 +1,4 @@
+host_type,n,pct_vs_expected,ci_low,ci_high
+single (1),652,0.48,-2.92,3.99
+small (2-4),718,-2.5,-5.71,0.81
+multi (5+),2048,0.44,-1.31,2.22
