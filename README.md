@@ -8,7 +8,7 @@ Each case asks one business question and answers it with a different toolset.
 | 1 | UPI apps | Who is gaining as NPCI's 30% market-share cap deadline approaches? | Power Query, Power BI, DAX (planned) |
 | 2 | [Blinkit vs Instamart](02-quick-commerce/README.md) | Is quick commerce profitable yet? | Excel (web), Google Sheets |
 | 3 | [Google Merchandise Store](03-ga4-marketing/README.md) | Which acquisition sources bring buyers? | BigQuery SQL, Looker Studio |
-| 4 | Airbnb | Do multi-listing hosts price differently? | Python, scikit-learn, NLP (planned) |
+| 4 | [Airbnb host pricing, Boston](04-airbnb-hosts/README.md) | Do multi-listing hosts price differently? | Python, statsmodels, scikit-learn, NLP (VADER) |
 
 All analyses are independent and use public data. Not affiliated with
 or endorsed by any company mentioned.

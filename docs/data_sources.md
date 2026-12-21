@@ -20,4 +20,4 @@
 - BigQuery > Add data > Public datasets > search "ga4_obfuscated_sample_ecommerce"
 
 **Case 4: Inside Airbnb**
-- (add link when we start this case)
+- Inside Airbnb (Boston, snapshot 19 Sep 2026), https://insideairbnb.com/get-the-data/, CC BY 4.0, third-party collection of public listing pages; asking prices, not paid prices
