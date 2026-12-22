@@ -10,7 +10,7 @@
 ## Links
 
 **Case 1: NPCI**
-- https://www.npci.org.in/product/ecosystem-statistics/upi
+- NPCI, UPI Applications monthly statistics (npci.org.in), Jan to Nov 2026, downloaded by hand on 22 Dec 2026. Raw files not redistributed. https://www.npci.org.in/product/ecosystem-statistics/upi
 
 **Case 2: Eternal and Swiggy**
 - Eternal Q2FY27 Shareholders' Letter: https://b.zmtcdn.com/investor-relations/Eternal_Limited_Shareholders_Letter_Q2FY27_Results.pdf
@@ -20,4 +20,4 @@
 - BigQuery > Add data > Public datasets > search "ga4_obfuscated_sample_ecommerce"
 
 **Case 4: Inside Airbnb**
-- Inside Airbnb (Boston, snapshot 19 Sep 2026), https://insideairbnb.com/get-the-data/, CC BY 4.0, third-party collection of public listing pages; asking prices, not paid prices
+- Inside Airbnb (Boston, snapshot 19 Sep 2026), https://insideairbnb.com/get-the-data/, CC BY 4.0, third-party collection of public listing pages; asking prices, not paid prices and detailed reviews
