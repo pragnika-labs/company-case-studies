@@ -5,7 +5,7 @@
 | 1 | NPCI UPI statistics (UPI Applications tab) | 22-12-2026 | No license statement found; credit NPCI; download by hand only | Text-formatted values, inconsistent app names, some broken links, some months fail to download |
 | 2 | Eternal and Swiggy Q2FY27 shareholder letters | 18-11-2026 | Public company disclosures; credit Eternal and Swiggy | Company-defined metrics; Blinkit orders include cancelled orders; revenue models differ; Swiggy chart values read from chart labels |
 | 3 | Google GA4 sample e-commerce dataset (BigQuery public data: bigquery-public-data.ga4_obfuscated_sample_ecommerce) | 6-12-2026 | Google public dataset; credit Google | Obfuscated values (Other, data deleted); limited internal consistency; sample demo-store data |
-| 4 | Inside Airbnb | 16-12-2026 | CC BY 4.0 | Third-party collection; asking prices, not paid prices |
+| 4 | Inside Airbnb | 12-12-2026 | CC BY 4.0 | Third-party collection; asking prices, not paid prices |
 
 ## Links
 
