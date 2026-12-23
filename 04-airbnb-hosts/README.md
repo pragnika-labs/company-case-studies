@@ -2,8 +2,6 @@
 
 Independent analysis using public data. Not affiliated with or endorsed by Airbnb.
 
-![Price vs expected by host type](outputs/chart1_host_type_vs_expected.png)
-
 ## 1. The question
 Do hosts with many listings price differently from single-listing hosts, once you account for what they are renting and where? And do guests describe their stays differently?
 

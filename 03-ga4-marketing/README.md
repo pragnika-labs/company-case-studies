@@ -65,5 +65,5 @@ Overall: 270,154 users, 4,419 buyers, 1.64% buyer rate.
 
 ## Files
 - `sql/`: the three queries
-- `data/`: results exported from BigQuery (`buyers_by_first_touch_source.csv`, and the first-attempt file for comparison)
+- `data/`: results exported from BigQuery (`buyers_by_first_touch_source.csv`, and the buyers_by_source_v1_double_counts.csv for comparison)
 - `outputs/dashboard.png`: dashboard screenshot
