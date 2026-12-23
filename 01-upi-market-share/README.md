@@ -2,32 +2,32 @@
 
 **Question:** How close are the biggest UPI apps to NPCI's 30% market-share cap, and which way is each one moving?
 
-**Tools:** Python, pandas, matplotlib (notebook: `notebooks/01_clean.ipynb`)
+**Tools:** Python, pandas, matplotlib (`notebooks/01_clean.ipynb`)
 
 ![UPI app share of volume vs the 30% cap](outputs/chart1_share_vs_cap.png)
 
 ## Background
 
-NPCI limits any single third-party UPI app to 30% of total UPI transaction volume, measured over three rolling months. The deadline for complying was 31 December 2026 at the time of writing (22 December 2026). Business Standard reported on 30 November 2026 that NPCI is likely to extend it a third time. I could not find a confirmed extension, so this analysis treats the deadline as official but uncertain.
+NPCI caps any single third-party UPI app at 30% of total UPI volume, checked on a rolling 3-month basis. When I wrote this (22 December 2026), the compliance deadline was 31 December 2026. Business Standard reported on 30 November 2026 that a third extension looked likely, though I didn't see an official confirmation—so I'm treating the deadline as on the books, just shaky.
 
 ## Data
 
-- NPCI's monthly "UPI Applications" files, January to November 2026 (11 files), downloaded by hand from NPCI's website. December 2026 had not been published yet.
-- One row per app, with transaction volume (millions) and value (crore). I use the Total Volume column.
-- Raw files are not in this repo (NPCI's data, not mine to redistribute). The cleaned monthly table is in `data/clean/upi_apps_monthly_clean.csv`.
+- NPCI's monthly "UPI Applications" Excel files for Jan–Nov 2026 (11 files), pulled manually from NPCI. December wasn't out yet.
+- Each row is an app with volume (millions) and value (crore); I use total volume.
+- Raw files aren't in the repo. The cleaned table is `data/clean/upi_apps_monthly_clean.csv`.
 
 ## Method
 
-1. Read the first sheet of each file. The layout changed between months (12 columns in Jan to Sept, 10 columns in Oct and Nov), so the script finds the header rows and the Total columns itself.
-2. Normalised app names so the same app is one row across months (for example `Google Pay #`, `Google Pay` and `GooglePay #` become `Google Pay`).
-3. Monthly share = app volume / sum of all app volume in that month's file.
-4. Rolling 3-month share = app volume over 3 months / total volume over the same 3 months (volume-weighted, not an average of three percentages).
-5. Straight-line trend (least squares on the 11 monthly shares) to see how far each app is from 30%.
+1. Parse sheet 0 per file. Column counts shifted from 12 (Jan–Sep) to 10 (Oct–Nov), so the parser finds the `rank = 1` start, drops any explicit `Total` rows, and detects the volume column dynamically.
+2. Normalise app names so variants collapse to one entity (e.g., `Google Pay #`, `Google Pay  #`, and `Google Pay` → `Google Pay`), while keeping `#` (TPAP) flags per month instead of overwriting history.
+3. Monthly share = app volume / sum of all app volumes in that month (asserted to sum to 100%).
+4. Rolling 3-month share = 3-month app volume / 3-month total volume (volume-weighted, not a mean of percentages).
+5. Fit OLS straight lines to the 11 monthly shares (`R²` included) as a sanity check on direction, not a real forecast.
 
 ## Findings
 
-| App | Share Jan 2026 | Share Nov 2026 | Change (pp) | Volume growth Jan to Nov |
-|---|---|---|---|---|
+| App | Share Jan 2026 | Share Nov 2026 | Change (pp) | Volume growth Jan–Nov |
+|---|---:|---:|---:|---:|
 | PhonePe | 46.60% | 45.31% | -1.29 | +12.0% |
 | Google Pay | 33.98% | 31.68% | -2.30 | +7.4% |
 | Paytm | 7.80% | 7.92% | +0.11 | +16.9% |
@@ -35,35 +35,34 @@ NPCI limits any single third-party UPI app to 30% of total UPI transaction volum
 | super.money | 1.40% | 1.65% | +0.25 | +35.4% |
 | Whatsapp | 0.53% | 0.88% | +0.35 | +92.2% |
 
-Total volume across all apps grew 15.2% over the same period (21.27 bn to 24.51 bn transactions).
+Total volume across all listed apps grew 15.2% (21.27 bn to 24.51 bn).
 
-1. **PhonePe is about 15 points over the cap, and its share is falling too slowly to close that gap on its own.** The rolling 3-month share was 45.40% in November. The trend is about -0.15 points a month, which on a straight line would take roughly 104 months to reach 30%.
-2. **Google Pay is the app to watch.** Its rolling 3-month share was 32.00% in November, only 2 points over the cap, and it is falling about 0.22 points a month. On a straight line that reaches 30% in about 7.6 months, around mid-2027. This is an extrapolation of 11 data points, not a forecast.
-3. **The two leaders are losing share because the market grows faster than they do, not because they are shrinking.** PhonePe's volume grew 12.0% and Google Pay's 7.4%, against 15.2% for the whole market. Together they still handle about 77% of volume (80.6% in January).
-4. **Navi took most of the share the leaders lost.** PhonePe and Google Pay lost 3.59 points combined, and Navi gained 2.20 of them, with volume up 91%. Whatsapp also nearly doubled its volume from a small base. Paytm held at about 8%.
+1. **PhonePe is still nowhere near compliant.** Nov rolling 3M share was 45.40%, drifting at -0.148 pp/month (`R² = 0.86`)—roughly 104 months on a straight line to hit 30%.
+2. **Google Pay is the one actually close.** Nov rolling 3M share was 32.00%, slipping at -0.222 pp/month (`R² = 0.98`), which hits 30% in ~7.6 months on a linear fit (~mid-2027). Still an 11-point extrapolation, not a promise.
+3. **Market growth is doing the heavy lifting.** PhonePe (+12.0%) and Google Pay (+7.4%) both grew, just slower than the 15.2% market. Combined share moved from 80.6% to ~77%.
+4. **Navi absorbed most of the leaders' drop.** Leaders gave up 3.59 pp combined; Navi picked up 2.20 pp (+91.4% volume). Whatsapp nearly doubled from a tiny base; Paytm stayed around 8%.
 
 ## Limitations
 
-- **Share denominator:** shares are of the total in these files. In November that was 24.51 bn transactions, about 0.8% below the 24.72 bn headline figure I found for UPI that month. The October shares for PhonePe (45.34%) and Google Pay (32.09%) match the published values exactly, so the parsing is right, but NPCI's own compliance calculation may use a slightly different base.
-- **The cap applies to third-party apps.** These files also list bank apps (Kotak, Axis, ICICI and others), which sit in the denominator. I did not separate the two groups.
-- **Short window:** 11 months. The trend lines are descriptive, and a policy change or a promotion could break them.
-- **App names:** I merged spelling variants by matching names, not by an official app ID. A rebrand within the year would show up as a new app.
-- **Not day-adjusted:** monthly volumes are raw totals, so February (28 days) looks small. Shares are barely affected.
-- **No December data**, and the deadline may be extended (see Background).
+- **Denominator mismatch:** Nov total here (24.51 bn) is ~0.85% below the 24.72 bn headline figure I noted. Oct shares for PhonePe (45.34%) and Google Pay (32.09%) match published numbers, so parsing is solid, though NPCI's internal compliance base could differ.
+- **Bank apps stay in the base:** Bank apps (Kotak, Axis, ICICI, etc.) aren't stripped out of the denominator.
+- **Short window & linear bias:** 11 months is thin; promos or policy shifts break straight lines fast.
+- **Name matching & `#` drift:** Merging is string/key-based (no official app ID), and 40 apps flipped their `#` marker across months in the raw files.
+- **Calendar effects & missing Dec:** No day-adjustment (Feb looks smaller) and no Dec 2026 file yet.
 
 ## A data problem I caught
 
-In the January to March files, the largest numbers (PhonePe, Google Pay and Paytm, all above 1,000 million) were stored as text with commas. My first run read them as missing and silently dropped those three apps for those months. The cell checking for empty rows (3 in each affected file) and a comparison against NPCI's published October shares showed it. After the fix, all 11 files have 0 empty rows.
+Early Jan–Mar volumes above 1,000M (PhonePe, Google Pay, Paytm) came in as comma-formatted strings, so my first pass coerced them to `NaN` and dropped those 3 rows per month. The null check caught it; after fixing `num()`, all 11 files had 0 volume nulls.
 
 ## Reproduce
 
-1. Download the 11 monthly files from NPCI and save them as `data/raw/upi_apps_2026-Jan.xlsx` ... `upi_apps_2026-Nov.xlsx` (September is `...-Sept.xlsx`).
+1. Save NPCI's 11 files as `data/raw/upi_apps_2026-Jan.xlsx` ... `data/raw/upi_apps_2026-Nov.xlsx` (`...-Sept.xlsx` for September).
 2. Run `notebooks/01_clean.ipynb` top to bottom.
 
 ## Files
 
-- `notebooks/01_clean.ipynb`: parsing, name cleaning, shares, chart, summary table
-- `data/clean/upi_apps_monthly_clean.csv`: app, month, volume, value, share, rolling 3-month share
-- `outputs/chart1_share_vs_cap.png`: chart above
+- `notebooks/01_clean.ipynb` — ingestion, audit checks, shares, chart, summary stats
+- `data/clean/upi_apps_monthly_clean.csv` — cleaned monthly & rolling 3M table
+- `outputs/chart1_share_vs_cap.png` — share vs. 30% cap chart
 
-Source: NPCI, UPI Applications monthly statistics (npci.org.in). Analysis date: 22 December 2026.
+Source: NPCI UPI Applications monthly statistics (`npci.org.in`). Analysis date: 22 December 2026.
